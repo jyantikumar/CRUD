@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Fanfiction Reading List (Tailwind)</title>
+    <title>Reading List (Tailwind)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
@@ -47,10 +47,7 @@
     <div class="container flex flex-col gap-5 w-full max-w-6xl">
         
         <div class="text-center mb-2">
-            <h1 class="text-3xl font-semibold mb-2 text-white">Fanfiction Reading List 📖</h1>
-            <p class="text-base text-text-secondary">Track your favorite fanfictions and reading progress</p>
-        </div>
-        
+            <h1 class="text-3xl font-semibold mb-2 text-white">Reading List 📖</h1>
         <div class="panel-container flex flex-col gap-5 p-8 bg-panel-bg rounded-2xl shadow-2xl">
             
             {{-- --- FILTER SECTION --- --}}
@@ -206,9 +203,8 @@
                 </div>
             </div>
             
-            {{-- --- ADD NEW STORY FORM (Your existing POST form) --- --}}
             <div class="add-story-section flex flex-col gap-4 mt-5 pt-5 border-t border-border-dark">
-                <h3 class="text-xl font-semibold text-white">Add New Fanfiction ✨</h3>
+                <h3 class="text-xl font-semibold text-white">Add New Record</h3>
                 
                 <form action="/newStory" method="POST" class="flex flex-col gap-5">
                     @csrf 
@@ -299,14 +295,12 @@
                 <div class="form-row flex flex-wrap gap-4">
                     <div class="form-group flex flex-col gap-2 flex-1 min-w-[200px]">
                         <label for="edit-title" class="text-sm font-medium text-gray-300">Title</label>
-                        {{-- **CHANGED name** from new-title to story_title --}}
                         <input type="text" id="edit-title" name="story_title" required class="bg-input-bg text-text-primary border border-input-border rounded-lg p-2 text-sm">
                     </div>
                     
-                    {{-- DUO (SELECT) --}}
+                    {{-- DUO--}}
                     <div class="form-group flex flex-col gap-2 flex-1 min-w-[200px]">
                         <label for="edit-duo" class="text-sm font-medium text-gray-300">Duo</label>
-                        {{-- **CHANGED name** from new-duo to story_duo --}}
                         <select id="edit-duo" name="story_duo" required class="bg-input-bg text-text-primary border border-input-border rounded-lg p-2 text-sm">
                             <option value="JhoAiah">JhoAiah</option>
                             <option value="Jholoi">Jholoi</option>
@@ -320,7 +314,6 @@
                     {{-- STATUS (SELECT) --}}
                     <div class="form-group flex flex-col gap-2 flex-1 min-w-[200px]">
                         <label for="edit-status" class="text-sm font-medium text-gray-300">Status</label>
-                        {{-- **CHANGED name** from new-status to story_status --}}
                         <select id="edit-status" name="story_status" class="bg-input-bg text-text-primary border border-input-border rounded-lg p-2 text-sm">
                             <option value="ONGOING">Ongoing</option>
                             <option value="COMPLETE">Complete</option>
@@ -333,7 +326,6 @@
                     {{-- PLATFORM (SELECT) --}}
                     <div class="form-group flex flex-col gap-2 flex-1 min-w-[200px]">
                         <label for="edit-platform" class="text-sm font-medium text-gray-300">Platform</label>
-                        {{-- **CHANGED name** from new-platform to story_platform --}}
                         <select id="edit-platform" name="story_platform" required class="bg-input-bg text-text-primary border border-input-border rounded-lg p-2 text-sm">
                             <option value="AO3">AO3</option>
                             <option value="TWITTER">Twitter</option>
@@ -342,13 +334,11 @@
 
                     <div class="form-group flex flex-col gap-2 flex-1 min-w-[200px]">
                         <label for="edit-url" class="text-sm font-medium text-gray-300">Story Link</label>
-                        {{-- **CHANGED name** from new-url to story_url --}}
                         <input type="url" id="edit-url" name="story_url" required class="bg-input-bg text-text-primary border border-input-border rounded-lg p-2 text-sm">
                     </div>
                     
                     <div class="form-group flex flex-col gap-2 flex-1 min-w-[200px]">
                         <label for="edit-last-chapter" class="text-sm font-medium text-gray-300">Last Read Chapter Link</label>
-                        {{-- **CHANGED name** from new-last-chapter to story_prevUrl --}}
                         <input type="url" id="edit-last-chapter" name="story_prevUrl" class="bg-input-bg text-text-primary border border-input-border rounded-lg p-2 text-sm">
                     </div>
                 </div>
@@ -357,7 +347,6 @@
                     {{-- READING PROGRESS (SELECT) --}}
                     <div class="form-group flex flex-col gap-2 flex-1 min-w-[200px] max-w-xs">
                         <label for="edit-progress" class="text-sm font-medium text-gray-300">Reading Progress</label>
-                        {{-- **CHANGED name** from new-progress to story_readingProgress --}}
                         <select id="edit-progress" name="story_readingProgress" class="bg-input-bg text-text-primary border border-input-border rounded-lg p-2 text-sm">
                             <option value="NOTYET">Not yet</option>
                             <option value="READING">Reading</option>
@@ -367,7 +356,6 @@
                     
                     <div class="form-group flex flex-col gap-2 flex-1 min-w-full">
                         <label for="edit-plot" class="text-sm font-medium text-gray-300">Plot Summary</label>
-                        {{-- **CHANGED name** from new-plot to story_plot --}}
                         <textarea id="edit-plot" name="story_plot" required class="bg-input-bg text-text-primary border border-input-border rounded-lg p-2 text-sm resize-y min-h-[80px]"></textarea>
                     </div>
                 </div>
@@ -380,13 +368,10 @@
         </div>
     </div>
 
-    {{-- --- JAVASCRIPT --- (No changes needed here as it uses data-attributes for population) --}}
     <script>
-        // Minimal JavaScript to handle the dropdown toggle
         function toggleDropdown(button) {
             const dropdown = button.nextElementSibling;
             
-            // Close all other open dropdowns
             document.querySelectorAll('[data-dropdown-content]').forEach(d => {
                 if (d !== dropdown) {
                     d.classList.add('hidden');
@@ -396,7 +381,6 @@
             dropdown.classList.toggle('hidden');
         }
 
-        // --- FILTER LOGIC (Unchanged) ---
         const storyRows = document.querySelectorAll('.story-row');
         const noResults = document.getElementById('no-results');
         const fandomFilter = document.getElementById('fandom-filter');
@@ -415,7 +399,7 @@
             let visibleCount = 0;
             
             storyRows.forEach(row => {
-                const rowFandom = row.getAttribute('data-duo'); // Corrected to data-duo
+                const rowFandom = row.getAttribute('data-duo'); 
                 const rowStatus = row.getAttribute('data-status');
                 const rowPlatform = row.getAttribute('data-platform');
                 const rowProgress = row.getAttribute('data-progress');
@@ -453,25 +437,20 @@
         progressFilter.addEventListener('change', filterStories);
         searchInput.addEventListener('input', filterStories);
 
-        // --- MODAL & EDIT LOGIC (The corrected part) ---
-        
-        // This is a placeholder path for your 'story.update' route. 
+        // --- MODAL & EDIT LOGIC 
         const routeTemplate = "{{ route('story.update', ['id' => 'TEMP_ID']) }}"; 
 
         document.querySelectorAll('.action-btn.edit').forEach(button => {
             button.addEventListener('click', function() {
-                // Find the closest table row to get the story data
                 const storyRow = this.closest('tr');
                 const id = storyRow.getAttribute('data-story-id');
 
-                // Close dropdown immediately
                 this.closest('[data-dropdown-content]').classList.add('hidden');
                 
-                // 1. SET DYNAMIC FORM ACTION
                 const updateRoute = routeTemplate.replace('TEMP_ID', id);
                 document.getElementById('editForm').setAttribute('action', updateRoute);
                 
-                // 2. POPULATE FORM FIELDS (Uses data attributes which are correct)
+                // 2. POPULATE FORM FIELDS 
                 document.getElementById('edit-title').value = storyRow.getAttribute('data-title');
                 document.getElementById('edit-duo').value = storyRow.getAttribute('data-duo'); 
                 document.getElementById('edit-status').value = storyRow.getAttribute('data-status'); 

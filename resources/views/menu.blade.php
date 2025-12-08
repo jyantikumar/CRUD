@@ -23,7 +23,7 @@
             }
         }
     </script>
-    <title>Enhanced Dark Mode Panel (Tailwind)</title>
+    <title>Menu</title>
 </head>
 <body class="flex justify-center items-center min-h-screen bg-dark-bg text-dark-text p-5 font-sans">
 
@@ -70,9 +70,9 @@
             
             <button class="panel-button reports-btn group flex items-center gap-3 p-4 bg-btn-bg-default hover:bg-btn-bg-default/80 transition-all duration-300 rounded-lg shadow-md hover:shadow-lg hover:-translate-y-0.5 relative overflow-hidden">
                 <svg class="h-6 w-6 flex-shrink-0 text-white" aria-hidden="true"><use xlink:href="#icon-chart-bar"/></svg>
-                <span class="flex-1 text-left text-base font-medium">Reports</span>
+                <span class="flex-1 text-left text-base font-medium">Deadlines</span>
             </button>
-            
+            <!--
             <button class="panel-button settings-btn group flex items-center gap-3 p-4 bg-red-600 hover:bg-red-700 transition-all duration-300 rounded-lg shadow-md hover:shadow-lg hover:-translate-y-0.5 relative overflow-hidden">
                 <svg class="h-6 w-6 flex-shrink-0 text-white" aria-hidden="true"><use xlink:href="#icon-cog"/></svg>
                 <span class="flex-1 text-left text-base font-medium">Settings</span>
@@ -96,7 +96,7 @@
             <button class="panel-button help-btn group flex items-center gap-3 p-4 bg-purple-600 hover:bg-purple-700 transition-all duration-300 rounded-lg shadow-md hover:shadow-lg hover:-translate-y-0.5 relative overflow-hidden">
                 <svg class="h-6 w-6 flex-shrink-0 text-white" aria-hidden="true"><use xlink:href="#icon-question-mark-circle"/></svg>
                 <span class="flex-1 text-left text-base font-medium">Help & Support</span>
-            </button>
+            </button> !-->
 
         </div>
         
